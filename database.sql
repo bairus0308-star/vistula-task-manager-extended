@@ -26,3 +26,9 @@ create policy "public read tasks" on tasks for select using (true);
 create policy "public insert tasks" on tasks for insert with check (true);
 create policy "public update tasks" on tasks for update using (true);
 create policy "public delete tasks" on tasks for delete using (true);
+
+
+-- Permissions for the public (anon) role
+grant usage on schema public to anon;
+grant select, insert on public.categories to anon;
+grant select, insert, update, delete on public.tasks to anon;
